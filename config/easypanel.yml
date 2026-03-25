@@ -1,0 +1,15 @@
+# Configuração do Easypanel (exemplo)
+server:
+  host: 0.0.0.0
+  port: 8000
+
+database:
+  client: mysql
+  host: db
+  port: 3306
+  user: easypanel
+  password: secret
+  database: easypanel
+
+log:
+  level: info

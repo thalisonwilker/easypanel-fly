@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  easypanel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: easypanel-custom:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_PORT=8000
+      - NODE_ENV=production
+      - EASYPANEL_CONFIG=/app/config/easypanel.yml
+      - EASYPANEL_DB_URL=mysql://easypanel:secret@db:3306/easypanel
+    volumes:
+      - easypanel_data:/var/lib/easypanel
+      - ./config:/app/config:ro
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD=rootpass
+      MYSQL_DATABASE=easypanel
+      MYSQL_USER=easypanel
+      MYSQL_PASSWORD=secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  easypanel_data:
+  mysql_data:
